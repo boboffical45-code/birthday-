@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for Jamal!</title>
+    <style>
+        body {
+            background-color: #f0f8ff;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Balloon Styling */
+        .balloon {
+            width: 50px;
+            height: 70px;
+            background: #ff595e;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -100px;
+            animation: fly 6s linear forwards;
+        }
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 24px;
+            width: 2px;
+            height: 50px;
+            background: rgba(0,0,0,0.1);
+        }
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* Cake Styling */
+        .cake-container {
+            opacity: 0;
+            animation: fadeIn 2s forwards 4s; /* Appears after balloons start */
+            text-align: center;
+        }
+        .cake {
+            width: 150px;
+            height: 100px;
+            background: #6d4c41;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .icing {
+            width: 150px;
+            height: 30px;
+            background: #ff80ab;
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            top: 0;
+        }
+        .candle {
+            width: 8px;
+            height: 30px;
+            background: #ffd600;
+            position: absolute;
+            top: -30px;
+            left: 71px;
+        }
+        .flame {
+            width: 12px;
+            height: 18px;
+            background: #ff6d00;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -45px;
+            left: 69px;
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        /* Text Styling */
+        h1 {
+            color: #d81b60;
+            font-size: 3rem;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 2s forwards 5s;
+        }
+
+        @keyframes flicker { from { opacity: 0.8; transform: scale(1); } to { opacity: 1; transform: scale(1.2); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="cake-container">
+        <div class="flame"></div>
+        <div class="candle"></div>
+        <div class="cake">
+            <div class="icing"></div>
+        </div>
+        <h1>Happy Birthday, Jamal!</h1>
+    </div>
+
+    <script>
+        // Create balloons over time
+        function createBalloon() {
+            const balloon = document.createElement("div");
+            balloon.className = "balloon";
+            balloon.style.left = Math.random() * 90 + "vw";
+            const colors = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#6a4c93"];
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            document.body.appendChild(balloon);
+            
+            // Remove from DOM after it flies away
+            setTimeout(() => { balloon.remove(); }, 7000);
+        }
+
+        // Generate 20 balloons initially
+        for(let i=0; i<20; i++) {
+            setTimeout(createBalloon, i * 300);
+        }
+    </script>
+</body>
+</html>
